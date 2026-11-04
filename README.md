@@ -48,8 +48,8 @@ Make sure you have Node.js installed on your machine.
 ## 👤 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/MJoel-Neel)
-- LinkedIn: [Your Name](https://linkedin.com/in/joel-allohan)
+- GitHub: [@MJoel-Neel](https://github.com/MJoel-Neel)
+- LinkedIn: [marie-joel allohan](https://linkedin.com/in/joel-allohan)
 
 ---
 *Powered by: QuoteSlate, Quotable, AllNoneAPI, DummyJSON.*
