@@ -28,7 +28,7 @@ Make sure you have Node.js installed on your machine.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/miniquotable.git
+   git clone https://github.com/MJoel-Neel/miniquotable.git
    ```
 2. Navigate to the project directory:
    ```bash
@@ -44,23 +44,12 @@ Make sure you have Node.js installed on your machine.
    ```
 5. Open your browser and visit `http://localhost:5173`
 
-## 🔌 APIs Used
-
-This project relies on the following free quote APIs:
-- [QuoteSlate](https://github.com/QuoteSlate/api)
-- [Quotable](https://github.com/lukePeavey/quotable)
-- [AllNoneAPI](https://allnoneapi.com/)
-- [DummyJSON](https://dummyjson.com/docs/quotes)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 👤 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
+- GitHub: [@yourusername](https://github.com/MJoel-Neel)
+- LinkedIn: [Your Name](https://linkedin.com/in/joel-allohan)
 
 ---
 *Powered by: QuoteSlate, Quotable, AllNoneAPI, DummyJSON.*
