@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuote } from "../hooks/quotesHook.ts";
 
 export default function ProgressionBar() {

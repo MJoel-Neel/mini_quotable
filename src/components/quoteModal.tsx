@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
-import type { ModalVariant } from "../types";
+import { useEffect, useRef } from "react";
 import { useQuote } from "../hooks/quotesHook";
 
 const badgeStyle = ['primary', 'secondary', 'accent', 'info', 'success', 'error', 'warning'];
