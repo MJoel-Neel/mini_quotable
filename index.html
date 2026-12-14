@@ -1,17 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="marbre">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniQuotable: random quotes to read, save and share</title>
+    <meta name="description" content="A quiet random quote generator. Filter by tag or author, keep your favourite quotes, share them or save them as images. No account, no ads." />
+    <meta name="theme-color" content="#3a2bb5" />
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/webp" href="/favicon.webp" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mini quotable</title>
-</head>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
-<body>
-  <div id="quote-modal"></div>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MiniQuotable" />
+    <meta property="og:title" content="MiniQuotable: random quotes to read, save and share" />
+    <meta property="og:description" content="A quiet random quote generator. No account, no ads." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MiniQuotable: a bust of Socrates in an indigo niche" />
+    <meta name="twitter:card" content="summary_large_image" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MiniQuotable",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "description": "Random quote generator with filters, favourites and sharing.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>MiniQuotable needs JavaScript to show quotes.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
