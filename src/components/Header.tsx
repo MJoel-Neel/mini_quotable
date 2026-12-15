@@ -1,9 +1,13 @@
-import { Bookmark, Moon, Sun } from 'lucide-react'
-import { useTheme } from '../hooks/useTheme.ts'
-import { THEMES, type ThemeId } from '../lib/themes.ts'
+import { Bookmark, Moon, Palette, Sun } from 'lucide-react'
 
-export function Header({ onOpenLibrary }: { onOpenLibrary: () => void }) {
-  const { theme, isDark, choose, toggle } = useTheme()
+interface Props {
+  isDark: boolean
+  onToggleTheme: () => void
+  onOpenColors: () => void
+  onOpenLibrary: () => void
+}
+
+export function Header({ isDark, onToggleTheme, onOpenColors, onOpenLibrary }: Props) {
 
   return (
     <header className="masthead">
@@ -20,18 +24,15 @@ export function Header({ onOpenLibrary }: { onOpenLibrary: () => void }) {
         <button
           type="button"
           className="icon-button"
-          onClick={toggle}
+          onClick={onToggleTheme}
           aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
         >
           {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
         </button>
-        <select className="field" aria-label="Theme" value={theme} onChange={(e) => choose(e.target.value as ThemeId)}>
-          {THEMES.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.label}
-            </option>
-          ))}
-        </select>
+        <button type="button" className="text-button" onClick={onOpenColors}>
+          <Palette aria-hidden />
+          <span>Colours</span>
+        </button>
       </div>
     </header>
   )

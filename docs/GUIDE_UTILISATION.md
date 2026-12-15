@@ -23,7 +23,7 @@ Le bouton pause suspend le décompte. Il est aussi suspendu quand un panneau est
 | Copy | Copie la citation avec son auteur |
 | Share | Ouvre le partage du système ; sinon copie le texte |
 | Save | Ajoute ou retire des favoris |
-| Image | Télécharge une carte PNG aux couleurs du thème |
+| Image | Ouvre l'aperçu d'une carte PNG à télécharger |
 
 **Your quotes** regroupe les favoris et l'historique (50 dernières citations). Tout reste dans ce navigateur : effacer ses données supprime les favoris.
 
@@ -39,9 +39,13 @@ Le bouton pause suspend le décompte. Il est aussi suspendu quand un panneau est
 | P | Pause |
 | Échap | Fermer un panneau |
 
-## Thèmes
+## Couleurs
 
-Marble, Olive grove, Night, Tyrian purple et High contrast. Au premier passage, le thème suit le réglage clair ou sombre du système. Le bouton lune ou soleil bascule entre Marble et Night.
+Le bouton **Colours** propose sept bases : Frost blue (blanc bleuté, par défaut), Slate, Sage, Sand, Navy night, Graphite et High contrast. Le choix est mémorisé. Au premier passage, l'application suit le réglage clair ou sombre du système. Le bouton lune ou soleil bascule entre Frost blue et Navy night.
+
+## Image d'une citation
+
+Le bouton **Image** ouvre un aperçu. Choisir sa couleur (indépendante de celle de la page), puis **Download image**.
 
 ## Hors ligne et installation
 

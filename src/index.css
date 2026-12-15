@@ -3,53 +3,73 @@
   themes: false;
 }
 
-/* Five house themes. daisyUI provides the variable system; the look is our own. */
+/* Sober colour bases. daisyUI provides the variable system; values mirror src/lib/themes.ts. */
 @plugin 'daisyui/theme' {
-  name: 'marbre';
+  name: 'givre';
   default: true;
   color-scheme: light;
-  --color-base-100: #edeef1;
-  --color-base-200: #e1e2e9;
-  --color-base-300: #c5c6d3;
-  --color-base-content: #1a1740;
-  --color-primary: #3a2bb5;
-  --color-primary-content: #f4f3ff;
+  --color-base-100: #f2f6fc;
+  --color-base-200: #dfe8f5;
+  --color-base-300: #c3d0e6;
+  --color-base-content: #17233f;
+  --color-primary: #2f4b8f;
+  --color-primary-content: #ffffff;
 }
 @plugin 'daisyui/theme' {
-  name: 'olivier';
+  name: 'ardoise';
   color-scheme: light;
-  --color-base-100: #e9ede4;
-  --color-base-200: #dce3d4;
-  --color-base-300: #bcc7b0;
-  --color-base-content: #1c2618;
-  --color-primary: #47602a;
-  --color-primary-content: #f6faef;
+  --color-base-100: #eef0f3;
+  --color-base-200: #dde1e7;
+  --color-base-300: #c2c9d3;
+  --color-base-content: #1f2733;
+  --color-primary: #47566e;
+  --color-primary-content: #ffffff;
+}
+@plugin 'daisyui/theme' {
+  name: 'sauge';
+  color-scheme: light;
+  --color-base-100: #f0f4f1;
+  --color-base-200: #dce6df;
+  --color-base-300: #bdcdc2;
+  --color-base-content: #1d2a23;
+  --color-primary: #3f6453;
+  --color-primary-content: #ffffff;
+}
+@plugin 'daisyui/theme' {
+  name: 'sable';
+  color-scheme: light;
+  --color-base-100: #f5f3ef;
+  --color-base-200: #e7e2d9;
+  --color-base-300: #d0c8ba;
+  --color-base-content: #2b2620;
+  --color-primary: #6b5b45;
+  --color-primary-content: #ffffff;
 }
 @plugin 'daisyui/theme' {
   name: 'nuit';
   color-scheme: dark;
-  --color-base-100: #15132e;
-  --color-base-200: #1f1c41;
-  --color-base-300: #3b3768;
-  --color-base-content: #eae8fa;
-  --color-primary: #ada0ff;
-  --color-primary-content: #17123d;
+  --color-base-100: #121a2e;
+  --color-base-200: #1c2742;
+  --color-base-300: #384769;
+  --color-base-content: #e8edf8;
+  --color-primary: #9db4e8;
+  --color-primary-content: #121a2e;
 }
 @plugin 'daisyui/theme' {
-  name: 'tyr';
+  name: 'graphite';
   color-scheme: dark;
-  --color-base-100: #260f2b;
-  --color-base-200: #34173a;
-  --color-base-300: #5c3163;
-  --color-base-content: #f6e9f4;
-  --color-primary: #e79ad3;
-  --color-primary-content: #33102f;
+  --color-base-100: #1b1d21;
+  --color-base-200: #282b31;
+  --color-base-300: #474c55;
+  --color-base-content: #eceef1;
+  --color-primary: #b3bfd1;
+  --color-primary-content: #1b1d21;
 }
 @plugin 'daisyui/theme' {
   name: 'contraste';
   color-scheme: dark;
   --color-base-100: #000000;
-  --color-base-200: #111111;
+  --color-base-200: #1a1a1a;
   --color-base-300: #8a8a8a;
   --color-base-content: #ffffff;
   --color-primary: #ffe14d;
@@ -57,7 +77,7 @@
 }
 
 /* In the dark themes the niche recedes so the quote stays first. */
-:is([data-theme='nuit'], [data-theme='tyr'], [data-theme='contraste']) .niche {
+:is([data-theme='nuit'], [data-theme='graphite'], [data-theme='contraste']) .niche {
   --niche: color-mix(in srgb, var(--color-primary) 34%, var(--color-base-100));
 }
 
@@ -210,6 +230,61 @@
   }
   .author:enabled:hover {
     text-decoration-color: currentColor;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.25rem 1rem;
+  }
+  .swatches legend {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .swatches label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .swatches input {
+    position: absolute;
+    opacity: 0;
+  }
+  .swatches label:has(input:checked) {
+    border-color: var(--color-primary);
+    font-weight: 700;
+  }
+  .swatches label:has(input:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .swatch {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+  }
+  .swatch i {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+  }
+  .preview {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    aspect-ratio: 1;
+    align-self: center;
+    border: 1px solid var(--color-base-300);
+  }
+  .sheet .primary {
+    flex: none;
   }
   .tags {
     display: flex;

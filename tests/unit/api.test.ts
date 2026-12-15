@@ -6,6 +6,7 @@ import { dummyJson } from '../../src/api/providers/dummyJson.ts'
 import { toQuote } from '../../src/api/providers/parse.ts'
 import { quoteSlate } from '../../src/api/providers/quoteSlate.ts'
 import { matches, reserve } from '../../src/api/providers/reserve.ts'
+import { fetchSource } from '../../src/api/source.ts'
 
 const stubFetch = (impl: (url: string, init?: RequestInit) => Promise<Response>) => {
   const mock = vi.fn((input: unknown, init?: RequestInit) => impl(String(input), init))
@@ -63,6 +64,28 @@ describe('providers', () => {
     await expect(reserve.getQuote({ type: 'author', value: 'Nobody At All' })).rejects.toMatchObject({
       kind: 'no_match',
     })
+  })
+})
+
+describe('CORS fallback', () => {
+  const blockedDirect = (relay: () => Promise<Response>) =>
+    stubFetch((url) => (url.startsWith('https://') ? Promise.reject(new TypeError('Failed to fetch')) : relay()))
+
+  it('goes through the proxy when the browser cannot reach the source', async () => {
+    const mock = blockedDirect(json({ quote: 'Relayed' }))
+    await expect(fetchSource('quoteslate', 'random', {}, undefined, false)).resolves.toEqual({ quote: 'Relayed' })
+    expect(String(mock.mock.calls[1][0])).toBe('/api/proxy?provider=quoteslate&resource=random')
+  })
+
+  it('keeps the original error where no proxy is deployed', async () => {
+    blockedDirect(async () => new Response('Not found', { status: 404 }))
+    await expect(fetchSource('quoteslate', 'random', {}, undefined, false)).rejects.toMatchObject({ kind: 'network' })
+  })
+
+  it('does not call the proxy when the source did answer', async () => {
+    const mock = stubFetch(json({}, 429))
+    await expect(fetchSource('quoteslate', 'random', {}, undefined, false)).rejects.toMatchObject({ kind: 'rate_limit' })
+    expect(mock).toHaveBeenCalledTimes(1)
   })
 })
 

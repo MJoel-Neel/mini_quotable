@@ -3,17 +3,20 @@ import type { CatalogKind } from './api/catalog.ts'
 import { Actions } from './components/Actions.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
+import { ImageSheet } from './components/ImageSheet.tsx'
 import { LibrarySheet } from './components/LibrarySheet.tsx'
 import { PickerSheet } from './components/PickerSheet.tsx'
 import { QuoteStage } from './components/QuoteStage.tsx'
 import { Settings } from './components/Settings.tsx'
+import { Sheet } from './components/Sheet.tsx'
+import { Swatches } from './components/Swatches.tsx'
 import { QuoteProvider } from './context/QuoteProvider.tsx'
 import { useAutoRefresh } from './hooks/useAutoRefresh.ts'
 import { usePageHidden } from './hooks/usePageHidden.ts'
 import { useQuote } from './hooks/useQuote.ts'
 import { useShortcuts } from './hooks/useShortcuts.ts'
+import { useTheme } from './hooks/useTheme.ts'
 import { INTERVALS } from './lib/intervals.ts'
-import { downloadBlob, renderQuoteImage } from './lib/quoteImage.ts'
 import { formatQuote } from './lib/quotes.ts'
 import { copyText, shareQuote } from './lib/share.ts'
 import { readJson, writeJson } from './lib/storage.ts'
@@ -21,7 +24,7 @@ import { readJson, writeJson } from './lib/storage.ts'
 const INTERVAL_KEY = 'mini-quotable-interval'
 const isInterval = (value: unknown): value is number => INTERVALS.some((i) => i.seconds === value)
 
-type Panel = CatalogKind | 'library' | null
+type Panel = CatalogKind | 'library' | 'colors' | 'image' | null
 
 function Studio() {
   const { quote, isLoading, revision, canGoForward, newQuote, previous, toggleFavorite, isFavorite } = useQuote()
@@ -30,6 +33,7 @@ function Studio() {
   const [paused, setPaused] = useState(false)
   const [toast, setToast] = useState('')
   const hidden = usePageHidden()
+  const { theme, isDark, choose, toggle } = useTheme()
 
   useEffect(() => {
     if (!toast) return
@@ -56,16 +60,6 @@ function Studio() {
     if (result === 'failed') setToast('This quote could not be shared')
   }
 
-  const image = async () => {
-    if (!quote) return
-    try {
-      downloadBlob(await renderQuoteImage(quote), 'miniquotable.png')
-      setToast('Image downloaded')
-    } catch {
-      setToast('The image could not be created')
-    }
-  }
-
   const save = () => {
     if (!quote) return
     toggleFavorite(quote)
@@ -85,7 +79,12 @@ function Studio() {
 
   return (
     <div className="shell">
-      <Header onOpenLibrary={() => setPanel('library')} />
+      <Header
+        isDark={isDark}
+        onToggleTheme={toggle}
+        onOpenColors={() => setPanel('colors')}
+        onOpenLibrary={() => setPanel('library')}
+      />
 
       <main className="stage">
         <div className="niche" aria-hidden>
@@ -106,7 +105,7 @@ function Studio() {
             onTogglePause={() => setPaused((value) => !value)}
             onPick={setPanel}
           />
-          <Actions onCopy={copy} onShare={share} onImage={image} />
+          <Actions onCopy={copy} onShare={share} onImage={() => setPanel('image')} />
         </div>
       </main>
 
@@ -114,6 +113,15 @@ function Studio() {
 
       {(panel === 'tag' || panel === 'author') && <PickerSheet kind={panel} onClose={close} />}
       {panel === 'library' && <LibrarySheet onClose={close} onNotify={setToast} />}
+
+      {panel === 'colors' && (
+        <Sheet title="Colours" onClose={close}>
+          <Swatches legend="Page colour" value={theme} onChange={choose} />
+        </Sheet>
+      )}
+      {panel === 'image' && quote && (
+        <ImageSheet quote={quote} initialTheme={theme} onClose={close} onNotify={setToast} />
+      )}
 
       <p className="snackbar" role="status">
         {toast}

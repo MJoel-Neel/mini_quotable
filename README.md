@@ -24,6 +24,7 @@ Ouvrir http://localhost:5173.
 | `npm test` | Tests unitaires |
 | `npm run test:e2e` | Build puis tests dans un navigateur |
 | `npm run check` | Lint, tests unitaires et tests navigateur |
+| `npm run check:sources` | Tester les API et leur autorisation CORS depuis votre machine |
 | `npm run icons` | Régénérer les icônes depuis `public/favicon.svg` |
 
 Avant la première exécution des tests navigateur ou des icônes : `npx playwright install chromium`.
@@ -32,7 +33,7 @@ Avant la première exécution des tests navigateur ou des icônes : `npx playwri
 
 Importer le dépôt dans Vercel : le build, les en-têtes de sécurité (`vercel.json`) et la fonction `api/proxy.ts` sont pris en compte. Les variables facultatives sont décrites dans `.env.example`.
 
-Sur un autre hébergeur statique, publier `dist/` et reproduire les en-têtes de `vercel.json`. Le proxy n'y est pas disponible.
+Sur un autre hébergeur statique, publier `dist/` et reproduire les en-têtes de `vercel.json`. Le relais CORS n'y est pas disponible : l'application passe alors à la source suivante.
 
 ## Documentation
 

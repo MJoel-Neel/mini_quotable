@@ -22,6 +22,16 @@ test.describe('quotes and sources', () => {
     await expect(quoteText(page)).toHaveText(/Slate quote/)
   })
 
+  test('relays through the proxy when the direct call is blocked', async ({ page, mock }) => {
+    mock.down.add('quoteslate')
+    await page.route('**/api/proxy*', (route) =>
+      route.fulfill({ json: [{ quote: 'Relayed quote', author: 'Ada Lovelace', tags: [] }] }),
+    )
+    await page.goto('/')
+    await expect(quoteText(page)).toHaveText('Relayed quote')
+    await expect(page.locator('.source')).toHaveText('From QuoteSlate')
+  })
+
   test('uses the built-in reserve when every source is down', async ({ page, mock }) => {
     for (const host of ['quoteslate', 'dummyjson', 'allinoneapi']) mock.down.add(host)
     await page.goto('/')
@@ -112,6 +122,10 @@ test.describe('history, saving, sharing', () => {
     await expect(quoteText(page)).toHaveText(/Slate/)
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Image' }).click()
+    const sheet = page.getByRole('dialog')
+    await expect(sheet.getByRole('img', { name: /Preview/ })).toBeVisible()
+    await sheet.getByText('Sage').click()
+    await sheet.getByRole('button', { name: 'Download image' }).click()
     const file = await download
     expect(file.suggestedFilename()).toBe('miniquotable.png')
     await file.saveAs('test-results/quote-card.png')
@@ -160,10 +174,14 @@ test.describe('robustness, accessibility, SEO', () => {
     await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible()
   })
 
-  for (const theme of ['marbre', 'olivier', 'nuit', 'tyr', 'contraste']) {
+  for (const theme of ['Frost blue', 'Slate', 'Sage', 'Sand', 'Navy night', 'Graphite', 'High contrast']) {
     test(`has no detectable accessibility violation: ${theme}`, async ({ page }) => {
       await page.goto('/')
-      await page.getByLabel('Theme', { exact: true }).selectOption(theme)
+      await page.getByRole('button', { name: 'Colours' }).click()
+      await page.getByRole('dialog').getByText(theme, { exact: true }).click()
+      await expect(page.getByRole('radio', { name: theme })).toBeChecked()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      await page.keyboard.press('Escape')
       await expect(quoteText(page)).toHaveText(/Slate/)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
@@ -195,6 +213,14 @@ test.describe('robustness, accessibility, SEO', () => {
       document.documentElement.style.fontSize = '20px'
     })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+
+  test('keeps the chosen colour after a reload', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Colours' }).click()
+    await page.getByRole('dialog').getByText('Sand', { exact: true }).click()
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sable')
   })
 
   test('serves metadata and icons, and redirects unknown addresses', async ({ page, request }) => {

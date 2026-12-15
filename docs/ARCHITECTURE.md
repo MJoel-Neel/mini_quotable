@@ -6,7 +6,7 @@ Application d'une seule page (React, TypeScript, Vite, Tailwind CSS, variables d
 
 ```text
 src/
-  api/          accès aux sources : erreurs, requêtes, adresses, bascule, listes
+  api/          accès aux sources : erreurs, requêtes, adresses, relais, bascule, listes
     providers/  un adaptateur par source + la réserve locale
   context/      état des citations (historique, favoris, filtre)
   hooks/        minuterie, thème, raccourcis, visibilité de l'onglet
@@ -14,7 +14,7 @@ src/
   lib/          stockage, partage, image, thèmes, suivi des erreurs
   data/         reserve.json
 api/proxy.ts    relais facultatif (Vercel)
-vite/           génération du service worker et des fichiers SEO
+vite/           service worker, fichiers SEO, relais local
 public/         icônes, manifeste, robots.txt, images
 tests/          unit/ (Vitest) et e2e/ (Playwright)
 ```
@@ -37,7 +37,13 @@ tests/          unit/ (Vitest) et e2e/ (Playwright)
 
 ## CORS et proxy
 
-Le navigateur n'accepte une réponse d'un autre domaine que si ce domaine l'autorise. Avec `VITE_API_PROXY=true`, l'application appelle `/api/proxy`, sur sa propre origine, et la fonction interroge la source. Elle n'accepte qu'une liste fixe d'adresses et deux paramètres (`tags`, `authors`). Pour QuoteSlate elle demande 50 citations à la fois et laisse la réponse en cache 2 minutes.
+Le navigateur n'accepte une réponse d'un autre domaine que si ce domaine l'autorise. L'application appelle d'abord la source directement. Si l'appel n'aboutit pas (un refus CORS a cet aspect), `api/source.ts` le refait par `/api/proxy`, sur la même origine.
+
+Le relais existe sur Vercel (`api/proxy.ts`) et en local avec `npm run dev` ou `npm run preview` (`vite/devProxy.ts`). Il n'accepte qu'une liste fixe d'adresses et deux paramètres (`tags`, `authors`). Pour QuoteSlate il demande 50 citations à la fois, avec un cache de 2 minutes sur Vercel.
+
+Avec `VITE_API_PROXY=true`, tout passe par le relais. `npm run check:sources` indique quelles API répondent et autorisent le navigateur.
+
+Le relais ne ressuscite pas une source en panne : la suivante, puis la réserve locale, prennent le relais.
 
 ## Ajouter une source
 

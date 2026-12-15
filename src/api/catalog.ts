@@ -1,5 +1,4 @@
-import { endpoint } from './endpoints.ts'
-import { fetchJson } from './http.ts'
+import { fetchSource } from './source.ts'
 import { isRecord } from './providers/parse.ts'
 import { loadReserve } from './providers/reserve.ts'
 
@@ -16,7 +15,7 @@ const cache = new Map<CatalogKind, Catalog>()
 const sorted = (items: string[]) => [...new Set(items)].sort((a, b) => a.localeCompare(b))
 
 async function online(kind: CatalogKind, signal?: AbortSignal): Promise<string[]> {
-  const body = await fetchJson(endpoint('quoteslate', kind === 'tag' ? 'tags' : 'authors'), signal)
+  const body = await fetchSource('quoteslate', kind === 'tag' ? 'tags' : 'authors', {}, signal)
   if (kind === 'tag') return Array.isArray(body) ? body.filter((t): t is string => typeof t === 'string') : []
   return isRecord(body) ? Object.keys(body) : []
 }
